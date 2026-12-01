@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UTTARA HIGH SCHOOL &amp; COLLEGE - Result &amp; Academic Transcript Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-app: #eef2f6;
+      --panel-bg: #ffffff;
+      --border-ui: #d8e0ea;
+      --primary: #0f3d68;
+      --primary-hover: #0a2c4d;
+      --accent: #1d6fa5;
+      --danger: #dc2626;
+      --success: #15803d;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --sheet-border: #222222;
+      --sheet-header-bg: #e6e7e9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+
+    /* Top App Navigation Bar */
+    .topbar {
+      background: linear-gradient(135deg, #0b2d4e 0%, #154c79 100%);
+      color: #ffffff;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-title h1 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-title p {
+      font-size: 11.5px;
+      color: #cbd5e1;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: #10b981;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+    .btn-primary:hover { background: #059669; }
+
+    .btn-light {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .btn-light:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-main);
+      border-color: var(--border-ui);
+    }
+    .btn-outline:hover { background: #f8fafc; }
+
+    .btn-accent {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-accent:hover { background: var(--primary-hover); }
+
+    .btn-danger-soft {
+      background: #fef2f2;
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+    .btn-danger-soft:hover { background: #fee2e2; }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 11.5px;
+    }
+
+    /* Main Workspace Split Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: 470px 1fr;
+      gap: 18px;
+      padding: 18px;
+      max-width: 1580px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    /* Editor Sidebar */
+    .editor-panel {
+      background: var(--panel-bg);
+      border: 1px solid var(--border-ui);
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      overflow: hidden;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border-ui);
+    }
+
+    .tab-btn {
+      padding: 11px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      background: #ffffff;
+      border-bottom-color: var(--primary);
+    }
+
+    .tab-content {
+      display: none;
+      padding: 16px;
+      max-height: calc(100vh - 130px);
+      overflow-y: auto;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .section-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 14px;
+      background: #fafbfc;
+    }
+
+    .section-card h3 {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 6px 9px;
+      font-size: 12.5px;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(29, 111, 165, 0.14);
+    }
+
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    /* Subject Editor Cards */
+    .subject-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 9px;
+      margin-bottom: 8px;
+    }
+
+    .subject-item-top {
+      display: grid;
+      grid-template-columns: 28px 1fr 96px 28px;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+
+    .srl-pill {
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      padding: 4px 0;
+      border-radius: 4px;
+    }
+
+    .subject-item-top input,
+    .subject-item-top select {
+      padding: 5px 7px;
+      font-size: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      width: 100%;
+    }
+
+    .marks-inputs {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+    }
+
+    .mark-box {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .mark-box span {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #64748b;
+      text-align: center;
+    }
+
+    .mark-box input {
+      width: 100%;
+      padding: 4px 3px;
+      font-size: 11.5px;
+      text-align: center;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+    }
+
+    .remove-btn {
+      background: #fee2e2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+      border-radius: 4px;
+      height: 27px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1;
+    }
+    .remove-btn:hover { background: #fecaca; }
+
+    /* Saved Students List */
+    .saved-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .saved-info strong {
+      display: block;
+      font-size: 13px;
+    }
+
+    .saved-info small {
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+
+    /* Preview Wrapper */
+    .preview-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: auto;
+      padding-bottom: 30px;
+    }
+
+    .preview-hint {
+      width: 210mm;
+      max-width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: #475569;
+      gap: 10px;
+    }
+
+    /* =========================================================
+       OFFICIAL A4 TRANSCRIPT SHEET STYLING
+       ========================================================= */
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      padding: 11mm 12mm 12mm 12mm;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
+      color: #000000;
+      font-family: Arial, Helvetica, sans-serif;
+      position: relative;
+    }
+
+    .doc-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 6px;
+      position: relative;
+    }
+
+    .school-logo-wrap {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .school-logo-wrap img {
+      width: 66px;
+      height: 66px;
+      object-fit: contain;
+    }
+
+    .school-heading {
+      text-align: center;
+    }
+
+    .school-heading h1 {
+      font-size: 19.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #000000;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .school-heading p {
+      font-size: 10.5px;
+      color: #111111;
+      line-height: 1.35;
+    }
+
+    .transcript-title-block {
+      text-align: center;
+      margin: 6px 0 11px 0;
+    }
+
+    .transcript-title-block h2 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 16.5px;
+      color: #000000;
+      margin-bottom: 2px;
+    }
+
+    .transcript-title-block h3 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: #000000;
+    }
+
+    .top-meta-grid {
+      display: grid;
+      grid-template-columns: 1.68fr 1fr;
+      gap: 14px;
+      margin-bottom: 10px;
+      align-items: start;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.3px;
+    }
+
+    .info-table td {
+      border: 1px solid var(--sheet-border);
+      padding: 3.4px 6px;
+      vertical-align: middle;
+    }
+
+    .info-label {
+      background-color: #f3f4f6;
+      width: 24%;
+      color: #111111;
+    }
+
+    .info-val {
+      width: 28%;
+      color: #000000;
+    }
+
+    .photo-cell {
+      width: 22%;
+      text-align: center;
+      vertical-align: middle !important;
+      padding: 2px !important;
+      background: #ffffff;
+    }
+
+    .student-photo-box {
+      width: 64px;
+      height: 74px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #e5e7eb;
+    }
+
+    .student-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .scale-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10px;
+      text-align: center;
+    }
+
+    .scale-table th,
+    .scale-table td {
+      border: 1px solid var(--sheet-border);
+      padding: 2.5px 4px;
+    }
+
+    .scale-table th {
+      background-color: var(--sheet-header-bg);
+      font-weight: 700;
+    }
+
+    .marks-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.2px;
+      margin-bottom: 9px;
+    }
+
+    .marks-table th,
+    .marks-table td {
+      border: 1px solid var(--sheet-border);
+      padding: 3.4px 4px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .marks-table thead th {
+      background-color: var(--sheet-header-bg);
+      font-weight: 700;
+      color: #000000;
+    }
+
+    .marks-table td.subj-name {
+      text-align: left;
+      padding-left: 6px;
+    }
+
+    .marks-table tr.total-row td {
+      font-weight: 700;
+      background-color: #f8f9fa;
+      padding: 4.5px 5px;
+    }
+
+    .bottom-summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.3px;
+      margin-bottom: 9px;
+    }
+
+    .bottom-summary-table td {
+      border: 1px solid var(--sheet-border);
+      padding: 3.8px 6px;
+    }
+
+    .remarks-box {
+      border: 1px solid var(--sheet-border);
+      padding: 6px 8px 14px 8px;
+      font-size: 10.5px;
+      margin-bottom: 34px;
+    }
+
+    .signatures-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      text-align: center;
+      font-size: 10.5px;
+      margin-top: 10px;
+    }
+
+    .sig-line {
+      border-top: 1px solid #000000;
+      padding-top: 4px;
+      font-weight: 600;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Clean Print View Mode (for sandboxed browsers where window.print is restricted) */
+    body.clean-print-mode .topbar,
+    body.clean-print-mode .editor-panel,
+    body.clean-print-mode .preview-hint {
+      display: none !important;
+    }
+    body.clean-print-mode .workspace {
+      display: block !important;
+      padding: 0 !important;
+    }
+    body.clean-print-mode .a4-sheet {
+      margin: 0 auto !important;
+      box-shadow: none !important;
+    }
+    #exitCleanPrintBtn {
+      display: none;
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 9999;
+      background: #0f172a;
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    body.clean-print-mode #exitCleanPrintBtn {
+      display: inline-block;
+    }
+
+    @media (max-width: 1180px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .tab-content {
+        max-height: none;
+      }
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .topbar,
+      .editor-panel,
+      .preview-hint,
+      .toast,
+      #exitCleanPrintBtn {
+        display: none !important;
+      }
+      .workspace {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .preview-area {
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+      }
+      .a4-sheet {
+        box-shadow: none !important;
+        width: 210mm !important;
+        min-height: 297mm !important;
+        margin: 0 auto !important;
+        padding: 10mm 12mm !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <button type="button" id="exitCleanPrintBtn">Exit Fullscreen Print View</button>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">UHSC</div>
+      <div class="brand-title">
+        <h1>UTTARA HIGH SCHOOL &amp; COLLEGE</h1>
+        <p>Academic Transcript &amp; Result Sheet Generator (NCTB Grading)</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-light" id="btnSaveStudent">Save Student</button>
+      <button type="button" class="btn btn-light" id="btnNewBlank">+ New Blank</button>
+      <button type="button" class="btn btn-light" id="btnLoadDemo">Load Demo</button>
+      <button type="button" class="btn btn-primary" id="btnPrintPdf">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="workspace">
+
+    <!-- Left Control Panel -->
+    <aside class="editor-panel">
+      <div class="tabs" id="editorTabs">
+        <button type="button" class="tab-btn active" data-tab="tab-student">1. Student</button>
+        <button type="button" class="tab-btn" data-tab="tab-marks">2. Marks</button>
+        <button type="button" class="tab-btn" data-tab="tab-summary">3. Merit &amp; School</button>
+        <button type="button" class="tab-btn" data-tab="tab-saved">Saved (<span id="savedCount">0</span>)</button>
+      </div>
+
+      <!-- TAB 1: STUDENT INFO -->
+      <div id="tab-student" class="tab-content active">
+        <div class="section-card">
+          <h3>Exam &amp; Student Identity</h3>
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="examTitle">Examination Title</label>
+              <input type="text" id="examTitle" value="Year Final Examination - 2026">
+            </div>
+            <div class="form-group">
+              <label for="studentId">Student ID</label>
+              <input type="text" id="studentId" value="260120045">
+            </div>
+            <div class="form-group">
+              <label for="classRoll">Class Roll</label>
+              <input type="text" id="classRoll" value="03">
+            </div>
+            <div class="form-group full">
+              <label for="studentName">Student Full Name</label>
+              <input type="text" id="studentName" value="Tamim Afridi">
+            </div>
+            <div class="form-group">
+              <label for="studentClass">Class / Program</label>
+              <select id="studentClass">
+                <option value="Six">Six</option>
+                <option value="Seven">Seven</option>
+                <option value="Eight">Eight</option>
+                <option value="Nine" selected>Nine</option>
+                <option value="Ten">Ten</option>
+                <option value="Eleven">Eleven</option>
+                <option value="Twelve">Twelve</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="studentGroup">Group</label>
+              <select id="studentGroup">
+                <option value="Science">Science</option>
+                <option value="Commerce" selected>Commerce</option>
+                <option value="Humanities">Humanities</option>
+                <option value="General">General</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="studentSection">Section</label>
+              <input type="text" id="studentSection" value="A">
+            </div>
+            <div class="form-group">
+              <label for="studentShift">Shift</label>
+              <select id="studentShift">
+                <option value="Day" selected>Day</option>
+                <option value="Morning">Morning</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="studentSession">Session</label>
+              <input type="text" id="studentSession" value="2026">
+            </div>
+            <div class="form-group">
+              <label for="studentVersion">Version</label>
+              <select id="studentVersion">
+                <option value="Bangla" selected>Bangla</option>
+                <option value="English">English</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="studentCategory">Category</label>
+              <input type="text" id="studentCategory" value="General">
+            </div>
+            <div class="form-group">
+              <label for="studentHouse">House</label>
+              <input type="text" id="studentHouse" value="--">
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h3>Student Photo</h3>
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="photoUpload">Upload Passport Photo (Optional)</label>
+              <input type="file" id="photoUpload" accept="image/*">
+            </div>
+            <div class="form-group full">
+              <button type="button" class="btn btn-outline btn-sm" id="btnResetPhoto">Reset to Default Silhouette</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: SUBJECTS & MARKS -->
+      <div id="tab-marks" class="tab-content">
+        <div class="section-card">
+          <h3>Load Group Subject Preset</h3>
+          <div class="preset-bar">
+            <button type="button" class="btn btn-accent btn-sm preset-btn" data-group="Commerce">Commerce Preset</button>
+            <button type="button" class="btn btn-outline btn-sm preset-btn" data-group="Science">Science Preset</button>
+            <button type="button" class="btn btn-outline btn-sm preset-btn" data-group="Humanities">Humanities Preset</button>
+          </div>
+          <p style="font-size: 11px; color: #64748b;">
+            <strong>Formula:</strong> Exam Total = MCQ + CQ + PR. Con 80% = 80% of Exam Total. Final Total = MT + Con 80%. Bangla 1st+2nd &amp; English 1st+2nd combine automatically for NCTB Grade.
+          </p>
+        </div>
+
+        <div class="section-card">
+          <h3>
+            <span>Main Subjects</span>
+            <button type="button" class="btn btn-accent btn-sm" id="btnAddMainSubject">+ Add Subject</button>
+          </h3>
+          <div id="mainSubjectsEditor"></div>
+        </div>
+
+        <div class="section-card">
+          <h3>
+            <span>Continuous Assessment / Extra Subjects</span>
+            <button type="button" class="btn btn-outline btn-sm" id="btnAddExtraSubject">+ Add Extra</button>
+          </h3>
+          <div id="extraSubjectsEditor"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: MERIT, ATTENDANCE & SCHOOL HEADER -->
+      <div id="tab-summary" class="tab-content">
+        <div class="section-card">
+          <h3>Merit Position, Attendance &amp; Remarks</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="meritSection">Section Merit Position</label>
+              <input type="text" id="meritSection" value="2 out of 94">
+            </div>
+            <div class="form-group">
+              <label for="meritClass">Class / Group Merit Position</label>
+              <input type="text" id="meritClass" value="2 out of 94">
+            </div>
+            <div class="form-group">
+              <label for="workingDays">Total Working Days</label>
+              <input type="text" id="workingDays" value="165">
+            </div>
+            <div class="form-group">
+              <label for="presentDays">Present Days</label>
+              <input type="text" id="presentDays" value="158">
+            </div>
+            <div class="form-group full">
+              <label for="remarksText">Remarks</label>
+              <input type="text" id="remarksText" value="Excellent">
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h3>School Header &amp; Logo Settings</h3>
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="schoolName">Institution Name</label>
+              <input type="text" id="schoolName" value="UTTARA HIGH SCHOOL &amp; COLLEGE">
+            </div>
+            <div class="form-group full">
+              <label for="schoolAddress">Address Line</label>
+              <input type="text" id="schoolAddress" value="Sector # 07, Uttara Model Town, Dhaka - 1230">
+            </div>
+            <div class="form-group full">
+              <label for="schoolContact">Contact &amp; Web</label>
+              <input type="text" id="schoolContact" value="Email: uhscuttara@gmail.com | Web: www.uhsc.edu.bd">
+            </div>
+            <div class="form-group full">
+              <label for="schoolCodes">School / College / EIIN Codes</label>
+              <input type="text" id="schoolCodes" value="School Code: 1072, College Code: 1169, EIIN: 107846">
+            </div>
+            <div class="form-group full">
+              <label for="logoUpload">Upload Custom School Monogram / Logo</label>
+              <input type="file" id="logoUpload" accept="image/*">
+            </div>
+            <div class="form-group full">
+              <button type="button" class="btn btn-outline btn-sm" id="btnResetLogo">Reset Default Monogram</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: SAVED STUDENTS -->
+      <div id="tab-saved" class="tab-content">
+        <div class="section-card">
+          <h3>Saved Student Records (Local Browser)</h3>
+          <div id="savedStudentsList"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right A4 Live Transcript Preview -->
+    <main class="preview-area">
+      <div class="preview-hint">
+        <span><strong>Live A4 Transcript Preview</strong> — Updates automatically as you edit</span>
+        <button type="button" class="btn btn-outline btn-sm" id="btnFullscreenPreview">Fullscreen A4 View</button>
+      </div>
+
+      <div class="a4-sheet" id="transcriptSheet">
+        <!-- Header -->
+        <div class="doc-header">
+          <div class="school-logo-wrap" id="logoContainer"></div>
+          <div class="school-heading">
+            <h1 id="outSchoolName">UTTARA HIGH SCHOOL &amp; COLLEGE</h1>
+            <p id="outSchoolAddress">Sector # 07, Uttara Model Town, Dhaka - 1230</p>
+            <p id="outSchoolContact">Email: uhscuttara@gmail.com | Web: www.uhsc.edu.bd</p>
+            <p id="outSchoolCodes">School Code: 1072, College Code: 1169, EIIN: 107846</p>
+          </div>
+        </div>
+
+        <!-- Title -->
+        <div class="transcript-title-block">
+          <h2>Academic Transcript</h2>
+          <h3 id="outExamTitle">Year Final Examination - 2026</h3>
+        </div>
+
+        <!-- Student Meta + Grading Scale -->
+        <div class="top-meta-grid">
+          <table class="info-table" id="outInfoTable"></table>
+
+          <!-- Grading Scale -->
+          <table class="scale-table">
+            <thead>
+              <tr>
+                <th>Letter Grade</th>
+                <th>Marks Interval</th>
+                <th>Grade Point</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>A+</td><td>80 - 100</td><td>5</td></tr>
+              <tr><td>A</td><td>70 - 79</td><td>4</td></tr>
+              <tr><td>A-</td><td>60 - 69</td><td>3.50</td></tr>
+              <tr><td>B</td><td>50 - 59</td><td>3</td></tr>
+              <tr><td>C</td><td>40 - 49</td><td>2</td></tr>
+              <tr><td>D</td><td>33 - 39</td><td>1</td></tr>
+              <tr><td>F</td><td>0 - 32</td><td>0</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Main Marks Table -->
+        <table class="marks-table">
+          <thead>
+            <tr>
+              <th rowspan="2" style="width: 32px;">Srl.</th>
+              <th rowspan="2" style="text-align: left; padding-left: 6px;">Subjects</th>
+              <th rowspan="2" style="width: 44px;">Full<br>Marks</th>
+              <th rowspan="2" style="width: 42px;">MT</th>
+              <th colspan="5">Examination</th>
+              <th rowspan="2" style="width: 50px;">Total<br>Marks</th>
+              <th rowspan="2" style="width: 50px;">Highest<br>Marks</th>
+              <th rowspan="2" style="width: 44px;">Letter<br>Grade</th>
+              <th rowspan="2" style="width: 44px;">Grade<br>Point</th>
+            </tr>
+            <tr>
+              <th style="width: 36px;">MCQ</th>
+              <th style="width: 36px;">CQ</th>
+              <th style="width: 34px;">PR</th>
+              <th style="width: 40px;">Total</th>
+              <th style="width: 52px;">Con 80%</th>
+            </tr>
+          </thead>
+          <tbody id="outMainMarksBody"></tbody>
+        </table>
+
+        <!-- Extra / Co-curricular Subjects Table -->
+        <table class="marks-table" id="extraTableWrap">
+          <tbody id="outExtraMarksBody"></tbody>
+        </table>
+
+        <!-- Bottom GPA, Merit & Attendance Table -->
+        <table class="bottom-summary-table">
+          <tr>
+            <td style="width: 21%; background:#f3f4f6;"><strong>Grade Point Average</strong></td>
+            <td style="width: 11%;"><strong id="outGpa">5.00</strong></td>
+            <td colspan="2" style="text-align:center; background:#f3f4f6;"><strong>Position in Merit List</strong></td>
+            <td colspan="2" style="text-align:center; background:#f3f4f6;"><strong>Attendance</strong></td>
+          </tr>
+          <tr>
+            <td style="background:#f3f4f6;"><strong>Letter Grade</strong></td>
+            <td><strong id="outFinalLetter">A+</strong></td>
+            <td style="width: 14%; background:#f3f4f6;">Section</td>
+            <td style="width: 20%;"><strong id="outMeritSection">2 out of 94</strong></td>
+            <td style="width: 18%; background:#f3f4f6;">Working Days</td>
+            <td style="width: 16%;"><strong id="outWorkingDays">165</strong></td>
+          </tr>
+          <tr>
+            <td style="background:#f3f4f6;"><strong>Total Marks with Fraction</strong></td>
+            <td><strong id="outTotalWithFraction">948.40</strong></td>
+            <td style="background:#f3f4f6;">Class/ Group</td>
+            <td><strong id="outMeritClass">2 out of 94</strong></td>
+            <td style="background:#f3f4f6;">Present</td>
+            <td><strong id="outPresentDays">158</strong></td>
+          </tr>
+        </table>
+
+        <!-- Remarks -->
+        <div class="remarks-box">
+          <strong>Remarks :</strong> &nbsp;&nbsp;<span id="outRemarks">Excellent</span>
+        </div>
+
+        <!-- Official Signatures -->
+        <div class="signatures-row">
+          <div><div class="sig-line">Guardian's Signature</div></div>
+          <div><div class="sig-line">Class Teacher's Signature</div></div>
+          <div><div class="sig-line">Principal's Signature</div></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast">Saved successfully!</div>
+
+  <script>
+    (function () {
+      // =========================================================================
+      // STATE & GROUP PRESETS
+      // =========================================================================
+      let studentPhotoData = null;
+      let customLogoData = null;
+
+      const DEFAULT_LOGO_SVG = `
+        <svg viewBox="0 0 100 100" width="66" height="66">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="#111111" stroke-width="4.5"/>
+          <circle cx="50" cy="50" r="35" fill="none" stroke="#111111" stroke-width="1.5"/>
+          <path d="M28 42 Q50 36 50 45 Q50 36 72 42 L72 64 Q50 58 50 67 Q50 58 28 64 Z" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+          <line x1="50" y1="45" x2="50" y2="67" stroke="#111111" stroke-width="1.8"/>
+          <text x="50" y="26" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#111111">UHSC</text>
+          <text x="50" y="81" font-size="7.5" font-weight="bold" text-anchor="middle" fill="#111111">ESTD. 1985</text>
+        </svg>
+      `;
+
+      const PRESETS = {
+        Commerce: {
+          main: [
+            { name: "Bangla 1st Paper", full: 100, mt: 17, mcq: 26, cq: 54, pr: "", highest: 84, pair: "bangla1", is4th: false },
+            { name: "Bangla 2nd Paper", full: 100, mt: 18, mcq: 27, cq: 56, pr: "", highest: 86, pair: "bangla2", is4th: false },
+            { name: "English 1st Paper", full: 100, mt: 18, mcq: "", cq: 76, pr: "", highest: 89, pair: "english1", is4th: false },
+            { name: "English 2nd Paper", full: 100, mt: 17.5, mcq: "", cq: 80, pr: "", highest: 91, pair: "english2", is4th: false },
+            { name: "Mathematics", full: 100, mt: 19, mcq: 24, cq: 60, pr: "", highest: 94, pair: "single", is4th: false },
+            { name: "ICT", full: 50, mt: 9, mcq: "", cq: 23, pr: 23, highest: 47, pair: "single", is4th: false },
+            { name: "Religion & Moral Education", full: 100, mt: 18.5, mcq: 26, cq: 62, pr: "", highest: 90, pair: "single", is4th: false },
+            { name: "General Science", full: 100, mt: 17, mcq: 24, cq: 56, pr: "", highest: 85, pair: "single", is4th: false },
+            { name: "Accounting", full: 100, mt: 19, mcq: 26, cq: 63, pr: "", highest: 92, pair: "single", is4th: false },
+            { name: "Finance & Banking", full: 100, mt: 18.5, mcq: 25, cq: 60, pr: "", highest: 89, pair: "single", is4th: false },
+            { name: "Business Entrepreneurship", full: 100, mt: 18, mcq: 26, cq: 61, pr: "", highest: 88, pair: "single", is4th: false },
+            { name: "Agricultural Studies (4th)", full: 100, mt: 17, mcq: 21, cq: 44, pr: 22, highest: 90, pair: "single", is4th: true }
+          ],
+          extra: [
+            { name: "Physical Education & Health", full: 50, mt: "", mcq: "", cq: 42, pr: "", highest: 46, isExtra: true },
+            { name: "Career Education", full: 50, mt: "", mcq: "", cq: 45, pr: "", highest: 48, isExtra: true }
+          ]
+        },
+        Science: {
+          main: [
+            { name: "Bangla 1st Paper", full: 100, mt: 16, mcq: 25, cq: 50, pr: "", highest: 79.3, pair: "bangla1", is4th: false },
+            { name: "Bangla-2nd Paper", full: 100, mt: 17.5, mcq: 28, cq: 57, pr: "", highest: 85.5, pair: "bangla2", is4th: false },
+            { name: "English 1st Paper", full: 100, mt: 18.5, mcq: "", cq: 72, pr: "", highest: 90.2, pair: "english1", is4th: false },
+            { name: "English 2nd Paper", full: 100, mt: 16.5, mcq: "", cq: 83, pr: "", highest: 91.1, pair: "english2", is4th: false },
+            { name: "Mathematics", full: 100, mt: 20, mcq: 19, cq: 57, pr: "", highest: 90, pair: "single", is4th: false },
+            { name: "Chemistry", full: 100, mt: 14.5, mcq: 18, cq: 46, pr: 15, highest: 77.7, pair: "single", is4th: false },
+            { name: "Physics", full: 100, mt: 18, mcq: 17, cq: 47, pr: 21, highest: 87.9, pair: "single", is4th: false },
+            { name: "ICT", full: 50, mt: 8.5, mcq: "", cq: 24, pr: 22, highest: 45.3, pair: "single", is4th: false },
+            { name: "Religion", full: 100, mt: 18.5, mcq: 24, cq: 62, pr: "", highest: 88.4, pair: "single", is4th: false },
+            { name: "Bangladesh and Global Studies", full: 100, mt: 17.5, mcq: 26, cq: 46, pr: "", highest: 82.8, pair: "single", is4th: false },
+            { name: "Biology (3rd)", full: 100, mt: 18, mcq: 16, cq: 45, pr: 22, highest: 87.3, pair: "single", is4th: false },
+            { name: "Higher Mathematics (4th)", full: 100, mt: 14.5, mcq: 17, cq: 40, pr: 20, highest: 87.4, pair: "single", is4th: true }
+          ],
+          extra: [
+            { name: "Physical Education & Health", full: 50, mt: "", mcq: "", cq: 40, pr: "", highest: 45, isExtra: true },
+            { name: "Career Education", full: 50, mt: "", mcq: "", cq: 45, pr: "", highest: 45, isExtra: true }
+          ]
+        },
+        Humanities: {
+          main: [
+            { name: "Bangla 1st Paper", full: 100, mt: 17, mcq: 25, cq: 52, pr: "", highest: 83, pair: "bangla1", is4th: false },
+            { name: "Bangla 2nd Paper", full: 100, mt: 17.5, mcq: 26, cq: 55, pr: "", highest: 85, pair: "bangla2", is4th: false },
+            { name: "English 1st Paper", full: 100, mt: 17, mcq: "", cq: 74, pr: "", highest: 88, pair: "english1", is4th: false },
+            { name: "English 2nd Paper", full: 100, mt: 16.5, mcq: "", cq: 78, pr: "", highest: 90, pair: "english2", is4th: false },
+            { name: "Mathematics", full: 100, mt: 17, mcq: 22, cq: 54, pr: "", highest: 88, pair: "single", is4th: false },
+            { name: "ICT", full: 50, mt: 8.5, mcq: "", cq: 23, pr: 22, highest: 46, pair: "single", is4th: false },
+            { name: "Religion & Moral Education", full: 100, mt: 18, mcq: 26, cq: 60, pr: "", highest: 89, pair: "single", is4th: false },
+            { name: "General Science", full: 100, mt: 17, mcq: 24, cq: 55, pr: "", highest: 84, pair: "single", is4th: false },
+            { name: "History of Bangladesh & World Civilization", full: 100, mt: 18, mcq: 25, cq: 58, pr: "", highest: 87, pair: "single", is4th: false },
+            { name: "Geography & Environment", full: 100, mt: 17.5, mcq: 24, cq: 56, pr: "", highest: 86, pair: "single", is4th: false },
+            { name: "Civics & Citizenship", full: 100, mt: 18, mcq: 25, cq: 59, pr: "", highest: 88, pair: "single", is4th: false },
+            { name: "Agricultural Studies (4th)", full: 100, mt: 17, mcq: 21, cq: 43, pr: 22, highest: 89, pair: "single", is4th: true }
+          ],
+          extra: [
+            { name: "Physical Education & Health", full: 50, mt: "", mcq: "", cq: 41, pr: "", highest: 45, isExtra: true },
+            { name: "Career Education", full: 50, mt: "", mcq: "", cq: 44, pr: "", highest: 47, isExtra: true }
+          ]
+        }
+      };
+
+      let mainSubjects = JSON.parse(JSON.stringify(PRESETS.Commerce.main));
+      let extraSubjects = JSON.parse(JSON.stringify(PRESETS.Commerce.extra));
+
+      // =========================================================================
+      // HELPERS
+      // =========================================================================
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function getGradeFromPercentage(pct) {
+        if (pct >= 80) return { letter: "A+", gp: 5.00 };
+        if (pct >= 70) return { letter: "A",  gp: 4.00 };
+        if (pct >= 60) return { letter: "A-", gp: 3.50 };
+        if (pct >= 50) return { letter: "B",  gp: 3.00 };
+        if (pct >= 40) return { letter: "C",  gp: 2.00 };
+        if (pct >= 33) return { letter: "D",  gp: 1.00 };
+        return { letter: "F", gp: 0.00 };
+      }
+
+      function getLetterFromGPA(gpa) {
+        if (gpa >= 5.00) return "A+";
+        if (gpa >= 4.00) return "A";
+        if (gpa >= 3.50) return "A-";
+        if (gpa >= 3.00) return "B";
+        if (gpa >= 2.00) return "C";
+        if (gpa >= 1.00) return "D";
+        return "F";
+      }
+
+      function numOrZero(val) {
+        const n = parseFloat(val);
+        return isNaN(n) ? 0 : n;
+      }
+
+      function formatSmart(val) {
+        if (val === "" || val === null || val === undefined) return "";
+        const n = parseFloat(val);
+        if (isNaN(n)) return "";
+        return Number.isInteger(n) ? String(n) : n.toFixed(2);
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+      }
+
+      // =========================================================================
+      // SUBJECT EDITOR RENDERING
+      // =========================================================================
+      function renderSubjectsEditor() {
+        const mainContainer = document.getElementById('mainSubjectsEditor');
+        mainContainer.innerHTML = mainSubjects.map((sub, idx) => `
+          <div class="subject-item" data-type="main" data-idx="${idx}">
+            <div class="subject-item-top">
+              <div class="srl-pill">${idx + 1}</div>
+              <input type="text" data-field="name" value="${escapeHtml(sub.name)}" placeholder="Subject Name">
+              <select data-action="role">
+                <option value="single" ${!sub.is4th && sub.pair === 'single' ? 'selected' : ''}>Regular</option>
+                <option value="bangla1" ${sub.pair === 'bangla1' ? 'selected' : ''}>Bangla 1st</option>
+                <option value="bangla2" ${sub.pair === 'bangla2' ? 'selected' : ''}>Bangla 2nd</option>
+                <option value="english1" ${sub.pair === 'english1' ? 'selected' : ''}>English 1st</option>
+                <option value="english2" ${sub.pair === 'english2' ? 'selected' : ''}>English 2nd</option>
+                <option value="4th" ${sub.is4th ? 'selected' : ''}>4th Subject</option>
+              </select>
+              <button type="button" class="remove-btn" data-action="remove" title="Remove Subject">&times;</button>
+            </div>
+            <div class="marks-inputs">
+              <div class="mark-box">
+                <span>Full</span>
+                <input type="number" step="any" data-field="full" value="${escapeHtml(sub.full)}">
+              </div>
+              <div class="mark-box">
+                <span>MT</span>
+                <input type="number" step="any" data-field="mt" value="${escapeHtml(sub.mt)}">
+              </div>
+              <div class="mark-box">
+                <span>MCQ</span>
+                <input type="number" step="any" data-field="mcq" value="${escapeHtml(sub.mcq)}">
+              </div>
+              <div class="mark-box">
+                <span>CQ</span>
+                <input type="number" step="any" data-field="cq" value="${escapeHtml(sub.cq)}">
+              </div>
+              <div class="mark-box">
+                <span>PR</span>
+                <input type="number" step="any" data-field="pr" value="${escapeHtml(sub.pr)}">
+              </div>
+              <div class="mark-box">
+                <span>Highest</span>
+                <input type="number" step="any" data-field="highest" value="${escapeHtml(sub.highest)}">
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        const extraContainer = document.getElementById('extraSubjectsEditor');
+        extraContainer.innerHTML = extraSubjects.map((sub, idx) => `
+          <div class="subject-item" data-type="extra" data-idx="${idx}">
+            <div class="subject-item-top" style="grid-template-columns: 28px 1fr 28px;">
+              <div class="srl-pill">${mainSubjects.length + idx + 1}</div>
+              <input type="text" data-field="name" value="${escapeHtml(sub.name)}" placeholder="Extra Subject Name">
+              <button type="button" class="remove-btn" data-action="remove" title="Remove Subject">&times;</button>
+            </div>
+            <div class="marks-inputs" style="grid-template-columns: repeat(4, 1fr);">
+              <div class="mark-box">
+                <span>Full</span>
+                <input type="number" step="any" data-field="full" value="${escapeHtml(sub.full)}">
+              </div>
+              <div class="mark-box">
+                <span>CQ / Marks</span>
+                <input type="number" step="any" data-field="cq" value="${escapeHtml(sub.cq)}">
+              </div>
+              <div class="mark-box">
+                <span>PR</span>
+                <input type="number" step="any" data-field="pr" value="${escapeHtml(sub.pr)}">
+              </div>
+              <div class="mark-box">
+                <span>Highest</span>
+                <input type="number" step="any" data-field="highest" value="${escapeHtml(sub.highest)}">
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // =========================================================================
+      // LIVE TRANSCRIPT RENDERING
+      // =========================================================================
+      function renderLogo() {
+        const container = document.getElementById('logoContainer');
+        if (customLogoData) {
+          container.innerHTML = `<img src="${customLogoData}" alt="School Logo">`;
+        } else {
+          container.innerHTML = DEFAULT_LOGO_SVG;
+        }
+      }
+
+      function renderStudentInfoTable() {
+        const sId = escapeHtml(document.getElementById('studentId').value);
+        const roll = escapeHtml(document.getElementById('classRoll').value);
+        const name = escapeHtml(document.getElementById('studentName').value);
+        const cls = escapeHtml(document.getElementById('studentClass').value);
+        const grp = escapeHtml(document.getElementById('studentGroup').value);
+        const sec = escapeHtml(document.getElementById('studentSection').value);
+        const shift = escapeHtml(document.getElementById('studentShift').value);
+        const sess = escapeHtml(document.getElementById('studentSession').value);
+        const ver = escapeHtml(document.getElementById('studentVersion').value);
+        const cat = escapeHtml(document.getElementById('studentCategory').value);
+        const house = escapeHtml(document.getElementById('studentHouse').value);
+
+        const photoInner = studentPhotoData
+          ? `<img src="${studentPhotoData}" alt="Student Photo">`
+          : `<svg viewBox="0 0 80 90" width="64" height="74">
+              <rect width="80" height="90" fill="#d1d5db"/>
+              <circle cx="40" cy="31" r="16" fill="#9ca3af"/>
+              <path d="M14 84 C14 62, 66 62, 66 84 Z" fill="#9ca3af"/>
+            </svg>`;
+
+        document.getElementById('outInfoTable').innerHTML = `
+          <tr>
+            <td class="info-label">Student ID</td>
+            <td class="info-val" colspan="2"><strong>${sId}</strong></td>
+            <td class="photo-cell" rowspan="3">
+              <div class="student-photo-box">${photoInner}</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="info-label">Class Roll</td>
+            <td class="info-val" colspan="2">${roll}</td>
+          </tr>
+          <tr>
+            <td class="info-label">Name</td>
+            <td class="info-val" colspan="2"><strong>${name}</strong></td>
+          </tr>
+          <tr>
+            <td class="info-label">Class/ Program</td>
+            <td class="info-val">${cls}</td>
+            <td class="info-label" style="width:17%;">Group</td>
+            <td class="info-val" style="width:27%;">${grp}</td>
+          </tr>
+          <tr>
+            <td class="info-label">Section</td>
+            <td class="info-val">${sec}</td>
+            <td class="info-label">Shift</td>
+            <td class="info-val">${shift}</td>
+          </tr>
+          <tr>
+            <td class="info-label">Session</td>
+            <td class="info-val">${sess}</td>
+            <td class="info-label">Version</td>
+            <td class="info-val">${ver}</td>
+          </tr>
+          <tr>
+            <td class="info-label">Category</td>
+            <td class="info-val">${cat}</td>
+            <td class="info-label">House</td>
+            <td class="info-val">${house}</td>
+          </tr>
+        `;
+      }
+
+      function updateTranscript() {
+        document.getElementById('outSchoolName').textContent = document.getElementById('schoolName').value;
+        document.getElementById('outSchoolAddress').textContent = document.getElementById('schoolAddress').value;
+        document.getElementById('outSchoolContact').textContent = document.getElementById('schoolContact').value;
+        document.getElementById('outSchoolCodes').textContent = document.getElementById('schoolCodes').value;
+        document.getElementById('outExamTitle').textContent = document.getElementById('examTitle').value;
+
+        renderLogo();
+        renderStudentInfoTable();
+
+        const computed = mainSubjects.map(sub => {
+          const full = numOrZero(sub.full) || 100;
+          const mt = numOrZero(sub.mt);
+          const mcq = numOrZero(sub.mcq);
+          const cq = numOrZero(sub.cq);
+          const pr = numOrZero(sub.pr);
+          const examTotal = mcq + cq + pr;
+          const con80 = +(examTotal * 0.80).toFixed(2);
+          const rawFinal = +(mt + con80).toFixed(2);
+          const roundedFinal = Math.round(rawFinal);
+          const pct = (roundedFinal / full) * 100;
+          const gradeObj = getGradeFromPercentage(pct);
+
+          return {
+            ...sub,
+            full,
+            examTotal,
+            con80,
+            rawFinal,
+            roundedFinal,
+            pct,
+            letter: gradeObj.letter,
+            gp: gradeObj.gp
+          };
+        });
+
+        const b1Idx = computed.findIndex(s => s.pair === 'bangla1');
+        const b2Idx = computed.findIndex(s => s.pair === 'bangla2');
+        let banglaCombined = null;
+        if (b1Idx !== -1 && b2Idx !== -1) {
+          const totalObtained = computed[b1Idx].roundedFinal + computed[b2Idx].roundedFinal;
+          const totalFull = computed[b1Idx].full + computed[b2Idx].full;
+          banglaCombined = getGradeFromPercentage((totalObtained / totalFull) * 100);
+        }
+
+        const e1Idx = computed.findIndex(s => s.pair === 'english1');
+        const e2Idx = computed.findIndex(s => s.pair === 'english2');
+        let englishCombined = null;
+        if (e1Idx !== -1 && e2Idx !== -1) {
+          const totalObtained = computed[e1Idx].roundedFinal + computed[e2Idx].roundedFinal;
+          const totalFull = computed[e1Idx].full + computed[e2Idx].full;
+          englishCombined = getGradeFromPercentage((totalObtained / totalFull) * 100);
+        }
+
+        let mainHtml = "";
+        let totalRoundedMarks = 0;
+        let totalFractionMarks = 0;
+        let totalDisplayGP = 0;
+
+        let compulsoryGPs = [];
+        let fourthSubjectGP = 0;
+        let hasFailedCompulsory = false;
+
+        if (banglaCombined) {
+          compulsoryGPs.push(banglaCombined.gp);
+          if (banglaCombined.gp === 0) hasFailedCompulsory = true;
+        }
+        if (englishCombined) {
+          compulsoryGPs.push(englishCombined.gp);
+          if (englishCombined.gp === 0) hasFailedCompulsory = true;
+        }
+
+        computed.forEach((s, i) => {
+          totalRoundedMarks += s.roundedFinal;
+          totalFractionMarks += s.rawFinal;
+
+          const isB1 = (i === b1Idx && banglaCombined);
+          const isB2 = (i === b2Idx && banglaCombined);
+          const isE1 = (i === e1Idx && englishCombined);
+          const isE2 = (i === e2Idx && englishCombined);
+
+          let gradeCells = "";
+          if (isB1) {
+            totalDisplayGP += banglaCombined.gp;
+            gradeCells = `
+              <td rowspan="2"><strong>${banglaCombined.letter}</strong></td>
+              <td rowspan="2"><strong>${banglaCombined.gp.toFixed(2)}</strong></td>
+            `;
+          } else if (isB2) {
+            gradeCells = "";
+          } else if (isE1) {
+            totalDisplayGP += englishCombined.gp;
+            gradeCells = `
+              <td rowspan="2"><strong>${englishCombined.letter}</strong></td>
+              <td rowspan="2"><strong>${englishCombined.gp.toFixed(2)}</strong></td>
+            `;
+          } else if (isE2) {
+            gradeCells = "";
+          } else {
+            totalDisplayGP += s.gp;
+            if (s.is4th) {
+              fourthSubjectGP = s.gp;
+            } else {
+              compulsoryGPs.push(s.gp);
+              if (s.gp === 0) hasFailedCompulsory = true;
+            }
+            gradeCells = `
+              <td>${s.letter}</td>
+              <td>${s.gp.toFixed(2)}</td>
+            `;
+          }
+
+          mainHtml += `
+            <tr>
+              <td>${i + 1}</td>
+              <td class="subj-name">${escapeHtml(s.name)}</td>
+              <td>${s.full}</td>
+              <td>${formatSmart(s.mt)}</td>
+              <td>${formatSmart(s.mcq)}</td>
+              <td>${formatSmart(s.cq)}</td>
+              <td>${formatSmart(s.pr)}</td>
+              <td>${formatSmart(s.examTotal)}</td>
+              <td>${formatSmart(s.con80)}</td>
+              <td><strong>${s.roundedFinal.toFixed(2)}</strong></td>
+              <td>${formatSmart(s.highest)}</td>
+              ${gradeCells}
+            </tr>
+          `;
+        });
+
+        mainHtml += `
+          <tr class="total-row">
+            <td colspan="9" style="text-align:left; padding-left:18px;">Total Marks &amp; Total GP</td>
+            <td>${totalRoundedMarks.toFixed(2)}</td>
+            <td></td>
+            <td></td>
+            <td>${totalDisplayGP.toFixed(2)}</td>
+          </tr>
+        `;
+        document.getElementById('outMainMarksBody').innerHTML = mainHtml;
+
+        let extraHtml = "";
+        extraSubjects.forEach((ex, idx) => {
+          const full = numOrZero(ex.full) || 50;
+          const cq = numOrZero(ex.cq);
+          const pr = numOrZero(ex.pr);
+          const examTot = cq + pr;
+          const gObj = getGradeFromPercentage((examTot / full) * 100);
+
+          extraHtml += `
+            <tr>
+              <td style="width:32px;">${mainSubjects.length + idx + 1}</td>
+              <td class="subj-name">${escapeHtml(ex.name)}</td>
+              <td style="width:44px;">${full}</td>
+              <td style="width:42px;">${formatSmart(ex.mt)}</td>
+              <td style="width:36px;"></td>
+              <td style="width:36px;">${formatSmart(ex.cq)}</td>
+              <td style="width:34px;">${formatSmart(ex.pr)}</td>
+              <td style="width:40px;">${formatSmart(examTot)}</td>
+              <td style="width:52px;">${formatSmart(examTot)}</td>
+              <td style="width:50px;"><strong>${examTot.toFixed(2)}</strong></td>
+              <td style="width:50px;">${formatSmart(ex.highest)}</td>
+              <td style="width:44px;">${gObj.letter}</td>
+              <td style="width:44px;">${gObj.gp.toFixed(2)}</td>
+            </tr>
+          `;
+        });
+        document.getElementById('outExtraMarksBody').innerHTML = extraHtml;
+        document.getElementById('extraTableWrap').style.display = extraSubjects.length ? 'table' : 'none';
+
+        let finalGPA = 0.00;
+        if (!hasFailedCompulsory && compulsoryGPs.length > 0) {
+          const compulsorySum = compulsoryGPs.reduce((acc, v) => acc + v, 0);
+          const bonusGP = fourthSubjectGP > 2.00 ? (fourthSubjectGP - 2.00) : 0;
+          const rawGPA = (compulsorySum + bonusGP) / compulsoryGPs.length;
+          finalGPA = Math.min(5.00, rawGPA);
+        }
+
+        document.getElementById('outGpa').textContent = finalGPA.toFixed(2);
+        document.getElementById('outFinalLetter').textContent = getLetterFromGPA(finalGPA);
+        document.getElementById('outTotalWithFraction').textContent = totalFractionMarks.toFixed(2);
+        document.getElementById('outMeritSection').textContent = document.getElementById('meritSection').value;
+        document.getElementById('outMeritClass').textContent = document.getElementById('meritClass').value;
+        document.getElementById('outWorkingDays').textContent = document.getElementById('workingDays').value;
+        document.getElementById('outPresentDays').textContent = document.getElementById('presentDays').value;
+        document.getElementById('outRemarks').textContent = document.getElementById('remarksText').value;
+      }
+
+      // =========================================================================
+      // LOCAL STORAGE MANAGEMENT
+      // =========================================================================
+      const STORAGE_KEY = "uhsc_saved_transcripts_v2";
+
+      function getSavedRecords() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function renderSavedStudentsList() {
+        const records = getSavedRecords();
+        document.getElementById('savedCount').textContent = records.length;
+        const listEl = document.getElementById('savedStudentsList');
+
+        if (!records.length) {
+          listEl.innerHTML = `<p style="font-size:12px; color:#64748b;">No saved transcripts yet. Click <strong>"Save Student"</strong> in the top bar to store student records here.</p>`;
+          return;
+        }
+
+        listEl.innerHTML = records.map(r => `
+          <div class="saved-item">
+            <div class="saved-info">
+              <strong>${escapeHtml(r.studentName || 'Unnamed Student')} (Roll: ${escapeHtml(r.classRoll || '-')})</strong>
+              <small>ID: ${escapeHtml(r.studentId || '-')} | Class ${escapeHtml(r.studentClass)} (${escapeHtml(r.studentGroup)})</small>
+            </div>
+            <div style="display:flex; gap:5px;">
+              <button type="button" class="btn btn-accent btn-sm" data-action="load-record" data-uid="${r.uid}">Load</button>
+              <button type="button" class="btn btn-danger-soft btn-sm" data-action="delete-record" data-uid="${r.uid}">Delete</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function saveCurrentStudent() {
+        const records = getSavedRecords();
+        const record = {
+          uid: Date.now(),
+          examTitle: document.getElementById('examTitle').value,
+          studentId: document.getElementById('studentId').value,
+          classRoll: document.getElementById('classRoll').value,
+          studentName: document.getElementById('studentName').value,
+          studentClass: document.getElementById('studentClass').value,
+          studentGroup: document.getElementById('studentGroup').value,
+          studentSection: document.getElementById('studentSection').value,
+          studentShift: document.getElementById('studentShift').value,
+          studentSession: document.getElementById('studentSession').value,
+          studentVersion: document.getElementById('studentVersion').value,
+          studentCategory: document.getElementById('studentCategory').value,
+          studentHouse: document.getElementById('studentHouse').value,
+          meritSection: document.getElementById('meritSection').value,
+          meritClass: document.getElementById('meritClass').value,
+          workingDays: document.getElementById('workingDays').value,
+          presentDays: document.getElementById('presentDays').value,
+          remarksText: document.getElementById('remarksText').value,
+          mainSubjects: JSON.parse(JSON.stringify(mainSubjects)),
+          extraSubjects: JSON.parse(JSON.stringify(extraSubjects)),
+          photo: studentPhotoData,
+          logo: customLogoData
+        };
+
+        const existingIdx = records.findIndex(r => r.studentId === record.studentId && record.studentId.trim() !== "");
+        if (existingIdx !== -1) {
+          records[existingIdx] = record;
+        } else {
+          records.unshift(record);
+        }
+
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+          renderSavedStudentsList();
+          showToast(`Saved: ${record.studentName || 'Student'}`);
+        } catch (err) {
+          showToast("Storage full! Try using a smaller photo.");
+        }
+      }
+
+      function loadSavedRecord(uid) {
+        const records = getSavedRecords();
+        const rec = records.find(r => String(r.uid) === String(uid));
+        if (!rec) return;
+
+        document.getElementById('examTitle').value = rec.examTitle || "";
+        document.getElementById('studentId').value = rec.studentId || "";
+        document.getElementById('classRoll').value = rec.classRoll || "";
+        document.getElementById('studentName').value = rec.studentName || "";
+        document.getElementById('studentClass').value = rec.studentClass || "Nine";
+        document.getElementById('studentGroup').value = rec.studentGroup || "Commerce";
+        document.getElementById('studentSection').value = rec.studentSection || "A";
+        document.getElementById('studentShift').value = rec.studentShift || "Day";
+        document.getElementById('studentSession').value = rec.studentSession || "2026";
+        document.getElementById('studentVersion').value = rec.studentVersion || "Bangla";
+        document.getElementById('studentCategory').value = rec.studentCategory || "General";
+        document.getElementById('studentHouse').value = rec.studentHouse || "--";
+        document.getElementById('meritSection').value = rec.meritSection || "";
+        document.getElementById('meritClass').value = rec.meritClass || "";
+        document.getElementById('workingDays').value = rec.workingDays || "";
+        document.getElementById('presentDays').value = rec.presentDays || "";
+        document.getElementById('remarksText').value = rec.remarksText || "";
+
+        mainSubjects = JSON.parse(JSON.stringify(rec.mainSubjects || []));
+        extraSubjects = JSON.parse(JSON.stringify(rec.extraSubjects || []));
+        studentPhotoData = rec.photo || null;
+        if (rec.logo) customLogoData = rec.logo;
+
+        renderSubjectsEditor();
+        updateTranscript();
+        showToast(`Loaded: ${rec.studentName}`);
+      }
+
+      function deleteSavedRecord(uid) {
+        const records = getSavedRecords().filter(r => String(r.uid) !== String(uid));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        renderSavedStudentsList();
+        showToast("Record deleted");
+      }
+
+      function applyGroupPreset(groupName) {
+        document.getElementById('studentGroup').value = groupName;
+        const preset = PRESETS[groupName] || PRESETS.Commerce;
+        mainSubjects = JSON.parse(JSON.stringify(preset.main));
+        extraSubjects = JSON.parse(JSON.stringify(preset.extra));
+        renderSubjectsEditor();
+        updateTranscript();
+        showToast(`${groupName} subjects loaded`);
+      }
+
+      // =========================================================================
+      // BIND ALL EVENT LISTENERS CLEANLY (NO INLINE ONCLICK ISSUES)
+      // =========================================================================
+      document.addEventListener('DOMContentLoaded', () => {
+        // 1. Topbar Buttons
+        document.getElementById('btnSaveStudent').addEventListener('click', saveCurrentStudent);
+
+        document.getElementById('btnNewBlank').addEventListener('click', () => {
+          document.getElementById('studentId').value = "";
+          document.getElementById('classRoll').value = "";
+          document.getElementById('studentName').value = "";
+          document.getElementById('meritSection').value = "";
+          document.getElementById('meritClass').value = "";
+          document.getElementById('workingDays').value = "";
+          document.getElementById('presentDays').value = "";
+          document.getElementById('remarksText').value = "Good";
+          studentPhotoData = null;
+          document.getElementById('photoUpload').value = "";
+
+          mainSubjects.forEach(s => { s.mt = ""; s.mcq = ""; s.cq = ""; s.pr = ""; });
+          extraSubjects.forEach(s => { s.mt = ""; s.cq = ""; s.pr = ""; });
+
+          renderSubjectsEditor();
+          updateTranscript();
+          showToast("Blank form ready for new student");
+        });
+
+        document.getElementById('btnLoadDemo').addEventListener('click', () => {
+          document.getElementById('examTitle').value = "Year Final Examination - 2026";
+          document.getElementById('studentId').value = "260120045";
+          document.getElementById('classRoll').value = "03";
+          document.getElementById('studentName').value = "Tamim Afridi";
+          document.getElementById('studentClass').value = "Nine";
+          document.getElementById('studentGroup').value = "Commerce";
+          document.getElementById('studentSection').value = "A";
+          document.getElementById('meritSection').value = "2 out of 94";
+          document.getElementById('meritClass').value = "2 out of 94";
+          document.getElementById('workingDays').value = "165";
+          document.getElementById('presentDays').value = "158";
+          document.getElementById('remarksText').value = "Excellent";
+          applyGroupPreset('Commerce');
+        });
+
+        document.getElementById('btnPrintPdf').addEventListener('click', () => {
+          try {
+            window.focus();
+            window.print();
+          } catch (e) {
+            document.body.classList.add('clean-print-mode');
+            showToast("Press Ctrl+P (or browser Print) to save as PDF");
+          }
+        });
+
+        document.getElementById('btnFullscreenPreview').addEventListener('click', () => {
+          document.body.classList.add('clean-print-mode');
+        });
+
+        document.getElementById('exitCleanPrintBtn').addEventListener('click', () => {
+          document.body.classList.remove('clean-print-mode');
+        });
+
+        // 2. Navigation Tabs
+        document.getElementById('editorTabs').addEventListener('click', (e) => {
+          const btn = e.target.closest('.tab-btn');
+          if (!btn) return;
+          const targetTab = btn.getAttribute('data-tab');
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById(targetTab).classList.add('active');
+        });
+
+        // 3. All Form Inputs Live Listener
+        const formInputs = document.querySelectorAll('#tab-student input, #tab-student select, #tab-summary input');
+        formInputs.forEach(el => {
+          if (el.type === 'file') return;
+          el.addEventListener('input', updateTranscript);
+          el.addEventListener('change', updateTranscript);
+        });
+
+        // 4. Group Presets & Add Subject Buttons
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            applyGroupPreset(btn.getAttribute('data-group'));
+          });
+        });
+
+        document.getElementById('btnAddMainSubject').addEventListener('click', () => {
+          mainSubjects.push({ name: "New Subject", full: 100, mt: 15, mcq: 20, cq: 50, pr: "", highest: 85, pair: "single", is4th: false });
+          renderSubjectsEditor();
+          updateTranscript();
+          showToast("Main subject added");
+        });
+
+        document.getElementById('btnAddExtraSubject').addEventListener('click', () => {
+          extraSubjects.push({ name: "Co-Curricular Subject", full: 50, mt: "", mcq: "", cq: 40, pr: "", highest: 45, isExtra: true });
+          renderSubjectsEditor();
+          updateTranscript();
+          showToast("Extra subject added");
+        });
+
+        // 5. Delegated Events for Dynamic Subject Editors
+        function handleSubjectEditorInput(e) {
+          const card = e.target.closest('.subject-item');
+          if (!card) return;
+          const type = card.getAttribute('data-type');
+          const idx = parseInt(card.getAttribute('data-idx'), 10);
+          const list = type === 'main' ? mainSubjects : extraSubjects;
+
+          if (e.target.matches('[data-action="role"]')) {
+            const role = e.target.value;
+            if (role === '4th') {
+              list[idx].is4th = true;
+              list[idx].pair = 'single';
+            } else {
+              list[idx].is4th = false;
+              list[idx].pair = role;
+            }
+            updateTranscript();
+          } else if (e.target.hasAttribute('data-field')) {
+            const field = e.target.getAttribute('data-field');
+            list[idx][field] = e.target.value;
+            updateTranscript();
+          }
+        }
+
+        function handleSubjectEditorClick(e) {
+          const removeBtn = e.target.closest('[data-action="remove"]');
+          if (!removeBtn) return;
+          const card = removeBtn.closest('.subject-item');
+          const type = card.getAttribute('data-type');
+          const idx = parseInt(card.getAttribute('data-idx'), 10);
+          if (type === 'main') {
+            mainSubjects.splice(idx, 1);
+          } else {
+            extraSubjects.splice(idx, 1);
+          }
+          renderSubjectsEditor();
+          updateTranscript();
+          showToast("Subject removed");
+        }
+
+        ['mainSubjectsEditor', 'extraSubjectsEditor'].forEach(id => {
+          const el = document.getElementById(id);
+          el.addEventListener('input', handleSubjectEditorInput);
+          el.addEventListener('change', handleSubjectEditorInput);
+          el.addEventListener('click', handleSubjectEditorClick);
+        });
+
+        // 6. Photo & Logo Uploads
+        document.getElementById('photoUpload').addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            studentPhotoData = ev.target.result;
+            updateTranscript();
+            showToast("Student photo uploaded");
+          };
+          reader.readAsDataURL(file);
+        });
+
+        document.getElementById('btnResetPhoto').addEventListener('click', () => {
+          studentPhotoData = null;
+          document.getElementById('photoUpload').value = "";
+          updateTranscript();
+          showToast("Photo reset to default");
+        });
+
+        document.getElementById('logoUpload').addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            customLogoData = ev.target.result;
+            updateTranscript();
+            showToast("School logo updated");
+          };
+          reader.readAsDataURL(file);
+        });
+
+        document.getElementById('btnResetLogo').addEventListener('click', () => {
+          customLogoData = null;
+          document.getElementById('logoUpload').value = "";
+          updateTranscript();
+          showToast("School logo reset");
+        });
+
+        // 7. Saved Students List Delegated Events
+        document.getElementById('savedStudentsList').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-action]');
+          if (!btn) return;
+          const action = btn.getAttribute('data-action');
+          const uid = btn.getAttribute('data-uid');
+          if (action === 'load-record') {
+            loadSavedRecord(uid);
+          } else if (action === 'delete-record') {
+            deleteSavedRecord(uid);
+          }
+        });
+
+        // Initial Render
+        renderSubjectsEditor();
+        renderSavedStudentsList();
+        updateTranscript();
+      });
+    })();
+  </script>
+</body>
+</html>
